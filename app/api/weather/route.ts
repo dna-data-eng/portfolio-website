@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
@@ -12,9 +12,11 @@ export async function GET() {
     );
   }
 
+  const city = process.env.WEATHER_CITY || "Cape Coast,GH";
+
   try {
     const res = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?q=Accra&appid=${apiKey}&units=metric`,
+      `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`,
       { cache: "no-store" }
     );
 
@@ -30,7 +32,7 @@ export async function GET() {
     const temp = weatherData.main.temp;
     const description = weatherData.weather[0]?.description || "";
 
-    const { data, error } = await supabase
+    const { data, error } = await getSupabase()
       .from("weather_logs")
       .insert([
         {

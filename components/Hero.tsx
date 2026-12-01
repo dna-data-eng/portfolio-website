@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 
 interface HeroProps {
   onOpenModal: (type: "cv" | "resume", fileUrl: string) => void;
@@ -40,10 +40,13 @@ export default function Hero({ onOpenModal }: HeroProps) {
   const [resumeUrl, setResumeUrl] = useState("");
 
   useEffect(() => {
-    const { data: cvData } = supabase.storage.from("Documents").getPublicUrl("cv.pdf");
-    const { data: resumeData } = supabase.storage.from("Documents").getPublicUrl("resume.pdf");
-    setCvUrl(cvData.publicUrl);
-    setResumeUrl(resumeData.publicUrl);
+    try {
+      const documents = getSupabase().storage.from("Documents");
+      setCvUrl(documents.getPublicUrl("cv.pdf").data.publicUrl);
+      setResumeUrl(documents.getPublicUrl("resume.pdf").data.publicUrl);
+    } catch (err) {
+      console.error("Could not load CV and resume links:", err);
+    }
   }, []);
 
   return (

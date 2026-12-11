@@ -3,41 +3,39 @@ import SectionHeader from "./SectionHeader";
 
 const skillCards = [
   {
-    icon: "storage",
-    title: "Database administration",
-    items: [
-      { name: "Roles & permissions", detail: "GRANT/REVOKE, group roles, least privilege" },
-      { name: "Backup & recovery", detail: "pg_dump, psql restore, verified restores" },
-      { name: "Monitoring & tuning", detail: "EXPLAIN ANALYZE, pg_stat_statements, indexing" },
-      { name: "Maintenance", detail: "VACUUM and ANALYZE" },
-    ],
-  },
-  {
     icon: "database",
-    title: "SQL & design",
+    title: "SQL & databases",
     items: [
-      { name: "SQL / PostgreSQL", detail: "CTEs, window functions, subqueries" },
-      { name: "Database design", detail: "ER modeling, normalization to 3NF, keys" },
-      { name: "Views & CTAS", detail: "Reusable queries and table snapshots" },
-      { name: "Python & pandas", detail: "Data cleaning and scripting" },
+      { name: "SQL / PostgreSQL", detail: "CTEs, window functions, subqueries, views" },
+      { name: "Query tuning", detail: "EXPLAIN ANALYZE, indexing, VACUUM and ANALYZE" },
+      { name: "Database operations", detail: "Roles, least privilege, backup and verified restore" },
     ],
   },
   {
-    icon: "shield",
-    title: "Security",
+    icon: "cleaning_services",
+    title: "Python & data cleaning",
     items: [
-      { name: "Access control", detail: "Least privilege, role groups, permission testing" },
-      { name: "Key management", detail: "Keys belong in a secrets manager, not in code" },
-      { name: "Studying", detail: "Encryption, auditing, row-level security" },
+      { name: "Python (core)", detail: "Scripting and data structures" },
+      { name: "pandas", detail: "Cleaning and transforming datasets" },
+      { name: "APIs & JSON", detail: "Fetching and storing readings in PostgreSQL" },
+    ],
+  },
+  {
+    icon: "schema",
+    title: "Data modelling",
+    items: [
+      { name: "ER modelling", detail: "Entities, relationships, keys" },
+      { name: "Normalization", detail: "1NF to 3NF, and when to denormalize" },
+      { name: "Warehouse design", detail: "Star schemas (learning)" },
     ],
   },
 ];
 
 const learning = [
-  "Database security: encryption, auditing, row-level security",
-  "Stored procedures and triggers",
-  "Cloud managed databases and SQL Server basics",
-  "Scripting and scheduled maintenance jobs",
+  "ETL pipelines in Python",
+  "Data warehouse and data lake concepts",
+  "Docker basics",
+  "Bash and cron scheduling",
 ];
 
 export default function Skills() {

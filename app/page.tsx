@@ -56,7 +56,7 @@ export default function Home() {
       <footer className="w-full py-10 border-t border-[var(--color-stroke-subtle)] bg-[var(--color-canvas-subtle)]">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 w-full px-gutter max-w-container-max mx-auto">
           <p className="text-sm text-[var(--color-fg-secondary)]">
-            Dan Nyarkoh Andoh, Junior Database Administrator, Cape Coast, Ghana 🇬🇭
+            Dan Nyarkoh Andoh, Aspiring Data Engineer, Cape Coast, Ghana 🇬🇭
           </p>
           <nav className="flex gap-x-6 gap-y-2 flex-wrap" aria-label="Footer">
             {footerLinks.map((link) => (

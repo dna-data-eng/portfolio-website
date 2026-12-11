@@ -4,18 +4,24 @@ import SectionHeader from "./SectionHeader";
 const items = [
   {
     icon: "workspace_premium",
-    title: "Microsoft DP-300",
-    subtitle: "Azure Database Administrator Associate",
-    status: "In preparation",
-    detail: "Exam not yet taken. I will add the credential here once I pass.",
+    title: "HackerRank SQL (Intermediate)",
+    subtitle: "HackerRank skills certification",
+    status: "Earned",
+    detail: "Verified SQL skills test at the intermediate level.",
   },
   {
-    icon: "terminal",
-    title: "PostgreSQL administration lab",
-    subtitle: "Self-directed, hands-on training",
-    status: "Practised",
-    detail:
-      "Roles and least privilege, backup and verified restore, query tuning, and routine maintenance.",
+    icon: "workspace_premium",
+    title: "HackerRank SQL (Basic)",
+    subtitle: "HackerRank skills certification",
+    status: "Earned",
+    detail: "Verified SQL skills test at the basic level.",
+  },
+  {
+    icon: "school",
+    title: "Introduction to SQL",
+    subtitle: "DataCamp course certificate",
+    status: "Earned",
+    detail: "Foundations of querying relational databases with SQL.",
   },
 ];
 
@@ -25,10 +31,10 @@ export default function Certifications() {
       <SectionHeader
         eyebrow="Certifications & training"
         title="Credentials and training"
-        description="Only credentials I have earned are listed as earned. Everything else is marked clearly."
+        description="Credentials I have earned. More will be added as I complete them."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {items.map((item) => (
           <article key={item.title} className="card-interactive p-6">
             <div className="flex items-start justify-between gap-3 mb-4">

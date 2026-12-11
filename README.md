@@ -1,11 +1,11 @@
 # Dan Nyarkoh Andoh | Portfolio
 
-Portfolio site for an aspiring junior database administrator, built with Next.js, Tailwind CSS, and Supabase (PostgreSQL).
+Portfolio site for an aspiring junior data engineer, built with Next.js, Tailwind CSS, and Supabase (PostgreSQL).
 
 ## What is on the site
 
 - About, experience, skills, and contact details
-- A small database project: weather readings for a configurable city (Cape Coast by default) are fetched from OpenWeatherMap through an API route and stored in a PostgreSQL table
+- A small data ingestion project: weather readings for a configurable city (Cape Coast by default) are fetched from OpenWeatherMap through an API route and stored in a PostgreSQL table
 - CV and resume viewer (PDF files are served from a Supabase storage bucket)
 
 ## Run locally

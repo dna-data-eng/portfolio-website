@@ -15,9 +15,8 @@ const toolGroups: { title: string; tools: { name: string; status: Status }[] }[]
     title: "Databases",
     tools: [
       { name: "PostgreSQL", status: "Practised" },
-      { name: "SQL Server", status: "Learning" },
-      { name: "Oracle applications", status: "Used at work" },
       { name: "Supabase", status: "Practised" },
+      { name: "Oracle applications", status: "Used at work" },
     ],
   },
   {
@@ -33,16 +32,21 @@ const toolGroups: { title: string; tools: { name: string; status: Status }[] }[]
     title: "Environment",
     tools: [
       { name: "Ubuntu (WSL2)", status: "Practised" },
-      { name: "PowerShell", status: "Practised" },
       { name: "Git & GitHub", status: "Practised" },
+      { name: "PowerShell", status: "Practised" },
+      { name: "Bash & cron", status: "Learning" },
+      { name: "Docker", status: "Learning" },
     ],
   },
   {
-    title: "Languages and cloud",
+    title: "Languages and data",
     tools: [
       { name: "SQL", status: "Practised" },
-      { name: "Python & pandas", status: "Practised" },
-      { name: "Cloud managed databases", status: "Planned" },
+      { name: "Python", status: "Practised" },
+      { name: "pandas", status: "Practised" },
+      { name: "ETL pipelines", status: "Learning" },
+      { name: "Data warehouse", status: "Planned" },
+      { name: "Data lake", status: "Planned" },
     ],
   },
 ];

@@ -22,10 +22,10 @@ const labLog: LogLine[] = [
 ];
 
 const features = [
-  { icon: "backup", title: "Backup & recovery", detail: "Tested restores" },
-  { icon: "lock", title: "Access control", detail: "Least privilege" },
-  { icon: "speed", title: "Performance", detail: "EXPLAIN ANALYZE" },
-  { icon: "cleaning_services", title: "Maintenance", detail: "VACUUM & ANALYZE" },
+  { icon: "database", title: "SQL & PostgreSQL", detail: "CTEs, window functions" },
+  { icon: "cleaning_services", title: "Data cleaning", detail: "Python and pandas" },
+  { icon: "schema", title: "Data modelling", detail: "ER and normalization" },
+  { icon: "account_tree", title: "Pipelines", detail: "ETL, in progress" },
 ];
 
 const lineColor: Record<LogLine["kind"], string> = {
@@ -58,19 +58,18 @@ export default function Hero({ onOpenModal }: HeroProps) {
         <div className="lg:col-span-7">
           <span className="meta-pill font-mono-ui mb-6">
             <span className="status-dot" />
-            Open to junior DBA roles and internships
+            Open to junior data engineer roles and internships
           </span>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.05] text-[var(--color-fg-primary)] mb-6">
-            Keeping{" "}
-            <span className="text-[var(--color-brand)]">databases</span> secure, fast, and
-            recoverable.
+            Turning <span className="text-[var(--color-brand)]">raw data</span> into clean,
+            reliable tables.
           </h1>
 
           <p className="text-base md:text-lg text-[var(--color-fg-secondary)] mb-8 max-w-xl leading-relaxed">
-            Hi, I&apos;m Dan. An aspiring junior database administrator based in Cape Coast,
-            Ghana, working with PostgreSQL on access control, backup and recovery, query tuning,
-            and routine maintenance, with a growing focus on database security.
+            Hi, I&apos;m Dan. An aspiring junior data engineer based in Cape Coast, Ghana,
+            working with SQL, PostgreSQL, and Python to clean, model, and move data, with a
+            database administration background in backups, access control, and query tuning.
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-4">

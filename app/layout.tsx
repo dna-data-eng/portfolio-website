@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dan Nyarkoh Andoh | Junior Database Administrator",
+  title: "Dan Nyarkoh Andoh | Aspiring Data Engineer",
   description:
-    "Aspiring junior database administrator in Cape Coast, Ghana, focused on PostgreSQL, backup and recovery, access control, and database security.",
+    "Aspiring junior data engineer in Cape Coast, Ghana, working with SQL, PostgreSQL, and Python to clean, model, and move data.",
 };
 
 export default function RootLayout({

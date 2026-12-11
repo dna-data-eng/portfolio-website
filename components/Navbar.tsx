@@ -50,7 +50,7 @@ export default function Navbar() {
         <a href="#hero" className="flex items-center gap-2.5 group">
           <span className="material-symbols-outlined text-[var(--color-brand)]">database</span>
           <span className="font-mono-ui text-sm font-semibold tracking-wide text-[var(--color-fg-primary)] group-hover:text-[var(--color-brand-hover)] transition-colors">
-            DAN.DBA
+            DAN.DATA
           </span>
         </a>
 

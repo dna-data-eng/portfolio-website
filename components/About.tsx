@@ -34,22 +34,24 @@ export default function About() {
         <div className="lg:col-span-8">
           <div className="text-[var(--color-fg-secondary)] text-base md:text-lg leading-relaxed space-y-4 mb-8">
             <p>
-              I&apos;m Dan Nyarkoh Andoh, an aspiring junior database administrator based in Cape
-              Coast, Ghana, and a student at the University of Cape Coast. I design, secure, back
-              up, and tune PostgreSQL databases.
+              I&apos;m Dan Nyarkoh Andoh, an aspiring junior data engineer based in Cape Coast,
+              Ghana, and a student at the University of Cape Coast. I work with SQL and Python to
+              clean, model, and move data.
             </p>
             <p>
-              My practice covers advanced SQL (CTEs, views, indexing), query diagnosis with
-              EXPLAIN ANALYZE, role-based access control, backup and restore with pg_dump, and
-              routine maintenance with VACUUM and ANALYZE.
+              My practice covers advanced SQL in PostgreSQL (CTEs, window functions, indexing,
+              query tuning), data cleaning with pandas, and database design with ER modelling and
+              normalization. I am now learning ETL pipelines, data warehousing, and data lakes.
             </p>
             <p>
               I use AI tools like Gemini, Claude, and Ollama to support my learning and speed up
               routine work, and I verify what they produce before I rely on it.
             </p>
             <p>
-              I am looking for an internship or entry-level role in database administration or
-              database support, remote or on-site.
+              I also practise database administration, including role-based access control,
+              backup and restore with pg_dump, and routine maintenance, so I care about data that
+              is secure and recoverable. I am looking for an internship or entry-level role in data
+              engineering or a related data role, remote or on-site.
             </p>
           </div>
 

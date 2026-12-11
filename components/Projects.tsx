@@ -21,19 +21,19 @@ const projectList: Project[] = [
     tags: ["PostgreSQL", "pg_dump", "EXPLAIN ANALYZE", "VACUUM & ANALYZE"],
   },
   {
-    title: "Vision Publicity Database",
-    icon: "print",
-    status: "In progress",
+    title: "Python ETL Pipeline",
+    icon: "account_tree",
+    status: "Planned",
     description:
-      "A PostgreSQL database for a print shop covering customers, jobs, materials, and invoices. Planned scope: normalized schema, role-based access with least privilege, a tested backup and restore, and a stored procedure with a trigger.",
-    tags: ["PostgreSQL", "Schema design", "Access control", "Backup & restore"],
+      "Planned: a Python script that cleans a public dataset with pandas and loads it into a star schema in PostgreSQL, packaged with Docker and scheduled with cron.",
+    tags: ["Python", "pandas", "PostgreSQL", "Docker", "cron"],
   },
   {
-    title: "Weather Database Project",
+    title: "Weather Data Ingestion",
     icon: "partly_cloudy_day",
     description:
-      "Fetches Cape Coast weather readings from the OpenWeatherMap API through a Next.js route and stores them in a PostgreSQL table on Supabase, with the table designed to hold timestamped readings.",
-    tags: ["PostgreSQL", "Supabase", "Next.js", "OpenWeatherMap"],
+      "Extracts Cape Coast weather readings from the OpenWeatherMap API through a Next.js route and loads them into a PostgreSQL table on Supabase, designed to hold timestamped readings.",
+    tags: ["ETL", "PostgreSQL", "Supabase", "Next.js", "OpenWeatherMap"],
     repoHref: "https://github.com/dna-data-eng/portfolio-website",
   },
 ];
@@ -44,7 +44,7 @@ export default function Projects() {
       <SectionHeader
         eyebrow="Projects"
         title="Selected projects"
-        description="Database work with a focus on reliability, security, and clear documentation."
+        description="Database and data work, with a focus on reliability and clear documentation."
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

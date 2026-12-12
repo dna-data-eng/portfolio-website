@@ -52,11 +52,9 @@ export async function GET() {
     }
 
     return NextResponse.json({ success: true, data });
-  } catch (err: any) {
+  }  catch (err: unknown) {
     console.error("Error in weather api route:", err);
-    return NextResponse.json(
-      { error: err.message || "An unexpected error occurred." },
-      { status: 500 }
-    );
+    const message = err instanceof Error ? err.message : "An unexpected error occurred.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

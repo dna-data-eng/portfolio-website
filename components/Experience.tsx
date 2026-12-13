@@ -3,35 +3,23 @@ import SectionHeader from "./SectionHeader";
 
 const experiences = [
   {
-    role: "Graphic Designer and Large-Format Operator",
-    company: "Vision Publicity, Ghana",
-    period: "April 2022 to Present",
-    type: "Full-time",
-    highlights: [
-      "Produce large-format print jobs such as banners, posters, and signage for clients.",
-      "Operate large-format printing equipment and check output for color accuracy and print quality before delivery.",
-      "Meet client deadlines and manage orders accurately under time pressure.",
-    ],
-  },
-  {
-    role: "Intern",
-    company: "Agriculture Development Bank (ADB), Ghana",
-    period: "1 month",
+    role: "IT Intern",
+    company: "Agricultural Development Bank Ghana, Cape Coast",
+    period: "September 2025 (1 month)",
     type: "Internship",
     highlights: [
-      "Assisted customers with account registration and loan applications at the branch.",
-      "Used the ADB banking system, including Oracle applications, to search and retrieve customer account details.",
-      "Supported front-line banking operations in a regulated financial environment.",
+      "Supported customers with account registration and loan applications, and looked up account details in the bank's Oracle-based core banking system.",
+      "Filtered, sorted, and checked customer records in Excel for errors.",
     ],
   },
   {
-    role: "Teacher",
-    company: "PROMABS, Ghana",
-    period: "January 2022 to April 2022",
-    type: "Teaching",
+    role: "Large Format Printing Operator",
+    company: "Vision Publicity",
+    period: "April 2022 to Present",
+    type: "Vacation work",
     highlights: [
-      "Taught students, prepared lessons, and assessed student progress.",
-      "Managed classroom activities and communicated clearly with students.",
+      "Operate large-format printers to produce banners and stickers for clients.",
+      "Worked at the shop from April 2022 until January 2024, and have returned during every university vacation since.",
     ],
   },
 ];
@@ -42,10 +30,10 @@ export default function Experience() {
       <SectionHeader
         eyebrow="Experience"
         title="Where I have worked"
-        description="Professional background across print production, banking, and teaching, with a focus on reliability and structured work."
+        description="Work experience in banking and print production, with a focus on accuracy and reliability."
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         {experiences.map((job) => (
           <article key={`${job.company}-${job.role}`} className="card-interactive p-6 flex flex-col">
             <div className="flex flex-col gap-3 mb-5">

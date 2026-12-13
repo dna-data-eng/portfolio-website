@@ -13,28 +13,29 @@ type Project = {
 
 const projectList: Project[] = [
   {
+    title: "ETL Pipeline for Stock Price Data",
+    icon: "account_tree",
+    status: "In progress",
+    description:
+      "Extract stage built: reads and validates a 45,088-row stock price dataset covering 14 symbols. Transform and database load stages are in progress.",
+    tags: ["Python", "pandas", "SQL"],
+    repoHref: "https://github.com/dna-data-eng/etl-pipeline-sql-python",
+  },
+  {
+    title: "Personal Portfolio Website",
+    icon: "web",
+    description:
+      "Designed and deployed this site, including an API route that logs weather data to Supabase, configured through Vercel environment variables.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Vercel"],
+    repoHref: "https://github.com/dna-data-eng/portfolio-website",
+  },
+  {
     title: "PostgreSQL Administration Lab",
     icon: "terminal",
     status: "Self-directed",
     description:
       "Hands-on practice with roles and least privilege, a full pg_dump backup restored and verified in a fresh database, and query tuning. Refreshing stale statistics with ANALYZE cut one query from 5.2 ms to 0.03 ms.",
     tags: ["PostgreSQL", "pg_dump", "EXPLAIN ANALYZE", "VACUUM & ANALYZE"],
-  },
-  {
-    title: "Python ETL Pipeline",
-    icon: "account_tree",
-    status: "Planned",
-    description:
-      "Planned: a Python script that cleans a public dataset with pandas and loads it into a star schema in PostgreSQL, packaged with Docker and scheduled with cron.",
-    tags: ["Python", "pandas", "PostgreSQL", "Docker", "cron"],
-  },
-  {
-    title: "Weather Data Ingestion",
-    icon: "partly_cloudy_day",
-    description:
-      "Extracts Cape Coast weather readings from the OpenWeatherMap API through a Next.js route and loads them into a PostgreSQL table on Supabase, designed to hold timestamped readings.",
-    tags: ["ETL", "PostgreSQL", "Supabase", "Next.js", "OpenWeatherMap"],
-    repoHref: "https://github.com/dna-data-eng/portfolio-website",
   },
 ];
 
@@ -60,7 +61,7 @@ export default function Projects() {
                 <h3 className="text-lg font-semibold text-[var(--color-fg-primary)]">
                   {project.title}
                 </h3>
-                {project.status && <span className="badge">{project.status}</span>}
+                {project.status && <span className="badge whitespace-nowrap shrink-0">{project.status}</span>}
               </div>
               <p className="text-sm text-[var(--color-fg-secondary)] mb-5 flex-1 leading-relaxed">
                 {project.description}

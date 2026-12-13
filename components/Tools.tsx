@@ -16,7 +16,7 @@ const toolGroups: { title: string; tools: { name: string; status: Status }[] }[]
     tools: [
       { name: "PostgreSQL", status: "Practised" },
       { name: "Supabase", status: "Practised" },
-      { name: "Oracle applications", status: "Used at work" },
+      { name: "Oracle-based core banking", status: "Used at work" },
     ],
   },
   {
@@ -33,8 +33,12 @@ const toolGroups: { title: string; tools: { name: string; status: Status }[] }[]
     tools: [
       { name: "Ubuntu (WSL2)", status: "Practised" },
       { name: "Git & GitHub", status: "Practised" },
-      { name: "PowerShell", status: "Practised" },
-      { name: "Bash & cron", status: "Learning" },
+      { name: "SSH", status: "Practised" },
+      { name: "cron", status: "Practised" },
+      { name: "systemctl & journalctl", status: "Practised" },
+      { name: "VS Code", status: "Practised" },
+      { name: "Vercel", status: "Practised" },
+      { name: "Excel", status: "Used at work" },
       { name: "Docker", status: "Learning" },
     ],
   },
@@ -44,6 +48,8 @@ const toolGroups: { title: string; tools: { name: string; status: Status }[] }[]
       { name: "SQL", status: "Practised" },
       { name: "Python", status: "Practised" },
       { name: "pandas", status: "Practised" },
+      { name: "HTML, CSS, JavaScript", status: "Practised" },
+      { name: "Next.js & TypeScript", status: "Practised" },
       { name: "ETL pipelines", status: "Learning" },
       { name: "Data warehouse", status: "Planned" },
       { name: "Data lake", status: "Planned" },

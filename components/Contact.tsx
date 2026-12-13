@@ -72,7 +72,7 @@ export default function Contact() {
               GitHub
             </a>
             <a
-              href="https://www.linkedin.com/in/dan-nyarkoh-andoh-313a383b2"
+              href="https://www.linkedin.com/in/dan-nyarkoh-andoh"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary flex-1"

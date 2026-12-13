@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Dan Nyarkoh Andoh | Aspiring Data Engineer",
   description:
-    "Aspiring junior data engineer in Cape Coast, Ghana, working with SQL, PostgreSQL, and Python to clean, model, and move data.",
+    "Computer Science student in Cape Coast, Ghana, seeking data engineering and software development roles. SQL, PostgreSQL, Python, and ETL.",
 };
 
 export default function RootLayout({

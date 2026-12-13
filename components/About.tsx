@@ -34,14 +34,14 @@ export default function About() {
         <div className="lg:col-span-8">
           <div className="text-[var(--color-fg-secondary)] text-base md:text-lg leading-relaxed space-y-4 mb-8">
             <p>
-              I&apos;m Dan Nyarkoh Andoh, an aspiring junior data engineer based in Cape Coast,
-              Ghana, and a student at the University of Cape Coast. I work with SQL and Python to
-              clean, model, and move data.
+              I&apos;m Dan Nyarkoh Andoh, a Computer Science student at the University of Cape
+              Coast (final year, completing 2027), based in Cape Coast, Ghana. I am looking for an
+              internship or entry-level role in data engineering or software development.
             </p>
             <p>
-              My practice covers advanced SQL in PostgreSQL (CTEs, window functions, indexing,
-              query tuning), data cleaning with pandas, and database design with ER modelling and
-              normalization. I am now learning ETL pipelines, data warehousing, and data lakes.
+              I work with SQL, PostgreSQL, Python, and pandas, and I am currently building an ETL
+              pipeline for stock price data. I also build front end sites with HTML, CSS,
+              JavaScript, and Tailwind, and I work in Linux on Ubuntu.
             </p>
             <p>
               I use AI tools like Gemini, Claude, and Ollama to support my learning and speed up
@@ -49,9 +49,8 @@ export default function About() {
             </p>
             <p>
               I also practise database administration, including role-based access control,
-              backup and restore with pg_dump, and routine maintenance, so I care about data that
-              is secure and recoverable. I am looking for an internship or entry-level role in data
-              engineering or a related data role, remote or on-site.
+              backup and restore with pg_dump, and query tuning, so I care about data that is
+              secure and recoverable.
             </p>
           </div>
 

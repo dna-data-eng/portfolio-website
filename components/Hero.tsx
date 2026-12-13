@@ -58,7 +58,7 @@ export default function Hero({ onOpenModal }: HeroProps) {
         <div className="lg:col-span-7">
           <span className="meta-pill font-mono-ui mb-6">
             <span className="status-dot" />
-            Open to junior data engineer roles and internships
+            Open to data engineering and software internships
           </span>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.05] text-[var(--color-fg-primary)] mb-6">
@@ -67,9 +67,9 @@ export default function Hero({ onOpenModal }: HeroProps) {
           </h1>
 
           <p className="text-base md:text-lg text-[var(--color-fg-secondary)] mb-8 max-w-xl leading-relaxed">
-            Hi, I&apos;m Dan. An aspiring junior data engineer based in Cape Coast, Ghana,
-            working with SQL, PostgreSQL, and Python to clean, model, and move data, with a
-            database administration background in backups, access control, and query tuning.
+            Hi, I&apos;m Dan. A Computer Science student in Cape Coast, Ghana, working with SQL,
+            PostgreSQL, and Python to clean, model, and move data. Currently building an ETL
+            pipeline for stock price data.
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-4">

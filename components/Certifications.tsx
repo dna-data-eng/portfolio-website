@@ -23,6 +23,13 @@ const items = [
     status: "Earned",
     detail: "Foundations of querying relational databases with SQL.",
   },
+  {
+    icon: "workspace_premium",
+    title: "Google AI Professional",
+    subtitle: "Google certificate",
+    status: "Earned",
+    detail: "Listed on my CV.",
+  },
 ];
 
 export default function Certifications() {
@@ -34,7 +41,7 @@ export default function Certifications() {
         description="Credentials I have earned. More will be added as I complete them."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {items.map((item) => (
           <article key={item.title} className="card-interactive p-6">
             <div className="flex items-start justify-between gap-3 mb-4">

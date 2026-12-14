@@ -29,14 +29,6 @@ const projectList: Project[] = [
     tags: ["Next.js", "TypeScript", "Supabase", "Vercel"],
     repoHref: "https://github.com/dna-data-eng/portfolio-website",
   },
-  {
-    title: "PostgreSQL Administration Lab",
-    icon: "terminal",
-    status: "Self-directed",
-    description:
-      "Hands-on practice with roles and least privilege, a full pg_dump backup restored and verified in a fresh database, and query tuning. Refreshing stale statistics with ANALYZE cut one query from 5.2 ms to 0.03 ms.",
-    tags: ["PostgreSQL", "pg_dump", "EXPLAIN ANALYZE", "VACUUM & ANALYZE"],
-  },
 ];
 
 export default function Projects() {
@@ -48,7 +40,7 @@ export default function Projects() {
         description="Database and data work, with a focus on reliability and clear documentation."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {projectList.map((project) => (
           <article key={project.title} className="card-interactive flex flex-col overflow-hidden">
             <div className="h-36 bg-[var(--color-canvas-subtle)] border-b border-[var(--color-stroke-subtle)] flex items-center justify-center">

@@ -1,20 +1,41 @@
 import React from "react";
 import SectionHeader from "./SectionHeader";
 
-const items = [
+type Certification = {
+  icon: string;
+  title: string;
+  subtitle: string;
+  status: string;
+  detail: string;
+  href?: string;
+};
+
+// To show a "View credential" button, add an href with the verification link or
+// a file path under /public (for example "/certificates/hackerrank-sql-basic.pdf").
+const items: Certification[] = [
+  {
+    icon: "workspace_premium",
+    title: "HackerRank SQL (Advanced)",
+    subtitle: "HackerRank skills certification",
+    status: "Earned",
+    detail: "Covers query optimization, indexing, window functions, and pivots in SQL.",
+    href: "https://www.hackerrank.com/certificates/2ef314d48009",
+  },
   {
     icon: "workspace_premium",
     title: "HackerRank SQL (Intermediate)",
     subtitle: "HackerRank skills certification",
     status: "Earned",
-    detail: "Verified SQL skills test at the intermediate level.",
+    detail: "Covers complex joins, unions, and subqueries.",
+    href: "https://www.hackerrank.com/certificates/fbda38f21931",
   },
   {
     icon: "workspace_premium",
     title: "HackerRank SQL (Basic)",
     subtitle: "HackerRank skills certification",
     status: "Earned",
-    detail: "Verified SQL skills test at the basic level.",
+    detail: "Covers simple queries, relationships, and aggregators.",
+    href: "https://www.hackerrank.com/certificates/a88c09049b81",
   },
   {
     icon: "school",
@@ -26,9 +47,10 @@ const items = [
   {
     icon: "workspace_premium",
     title: "Google AI Professional",
-    subtitle: "Google certificate",
+    subtitle: "Google certificate on Coursera",
     status: "Earned",
-    detail: "Listed on my CV.",
+    detail: "Professional certificate in applied AI, shared through Coursera.",
+    href: "https://coursera.org/share/ca15e883da6a3a4695bbf5167e3b512f",
   },
 ];
 
@@ -57,6 +79,16 @@ export default function Certifications() {
             <p className="text-sm text-[var(--color-fg-secondary)] leading-relaxed">
               {item.detail}
             </p>
+            {item.href && (
+              <a
+                className="btn-secondary text-xs py-2 mt-5 w-full"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View credential
+              </a>
+            )}
           </article>
         ))}
 

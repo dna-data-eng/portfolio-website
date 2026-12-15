@@ -19,7 +19,7 @@ Open http://localhost:3000.
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` and fill in the values (never commit `.env.local`):
+Create a `.env.local` file in the project root with these values (never commit it):
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=

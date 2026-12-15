@@ -38,13 +38,6 @@ const items: Certification[] = [
     href: "https://www.hackerrank.com/certificates/a88c09049b81",
   },
   {
-    icon: "school",
-    title: "Introduction to SQL",
-    subtitle: "DataCamp course certificate",
-    status: "Earned",
-    detail: "Foundations of querying relational databases with SQL.",
-  },
-  {
     icon: "workspace_premium",
     title: "Google AI Professional",
     subtitle: "Google certificate on Coursera",

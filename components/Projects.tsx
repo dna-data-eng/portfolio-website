@@ -35,56 +35,59 @@ export default function Projects() {
   return (
     <section className="px-gutter max-w-container-max mx-auto py-section-gap" id="projects">
       <SectionHeader
-        eyebrow="Projects"
         title="Selected projects"
         description="Database and data work, with a focus on reliability and clear documentation."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {projectList.map((project) => (
-          <article key={project.title} className="card-interactive flex flex-col overflow-hidden">
-            <div className="h-36 bg-[var(--color-canvas-subtle)] border-b border-[var(--color-stroke-subtle)] flex items-center justify-center">
-              <span className="material-symbols-outlined text-5xl text-[var(--color-brand)]">
-                {project.icon}
-              </span>
-            </div>
-            <div className="p-5 flex flex-col flex-1">
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <h3 className="text-lg font-semibold text-[var(--color-fg-primary)]">
+          <article key={project.title} className="card-interactive p-6 flex flex-col">
+            <div className="flex items-start justify-between gap-3 mb-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-9 h-9 shrink-0 rounded-md bg-[var(--color-brand-subtle)] flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[var(--color-brand)] text-xl">
+                    {project.icon}
+                  </span>
+                </span>
+                <h3 className="text-base font-semibold text-[var(--color-fg-primary)]">
                   {project.title}
                 </h3>
-                {project.status && <span className="badge whitespace-nowrap shrink-0">{project.status}</span>}
               </div>
-              <p className="text-sm text-[var(--color-fg-secondary)] mb-5 flex-1 leading-relaxed">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-2 mb-5">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="badge">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              {(project.liveHref || project.repoHref) && (
-                <div className="flex gap-2 pt-4 border-t border-[var(--color-stroke-subtle)]">
-                  {project.liveHref && (
-                    <a className="btn-primary flex-1 text-xs py-2" href={project.liveHref}>
-                      View live
-                    </a>
-                  )}
-                  {project.repoHref && (
-                    <a
-                      className="btn-secondary flex-1 text-xs py-2"
-                      href={project.repoHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      GitHub
-                    </a>
-                  )}
-                </div>
+              {project.status && (
+                <span className="badge badge-brand whitespace-nowrap shrink-0">
+                  {project.status}
+                </span>
               )}
             </div>
+            <p className="text-sm text-[var(--color-fg-secondary)] mb-4 flex-1">
+              {project.description}
+            </p>
+            <div className="flex flex-wrap gap-1.5 mb-4">
+              {project.tags.map((tag) => (
+                <span key={tag} className="badge">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            {(project.liveHref || project.repoHref) && (
+              <div className="flex gap-5 pt-4 border-t border-[var(--color-stroke-subtle)] text-sm font-medium">
+                {project.liveHref && (
+                  <a className="link-brand" href={project.liveHref}>
+                    View live
+                  </a>
+                )}
+                {project.repoHref && (
+                  <a
+                    className="link-brand"
+                    href={project.repoHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                )}
+              </div>
+            )}
           </article>
         ))}
       </div>

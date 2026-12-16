@@ -5,7 +5,6 @@ import React, { useState, useEffect } from "react";
 const navLinks = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "tools", label: "Tools" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "certifications", label: "Certifications" },
@@ -21,7 +20,6 @@ export default function Navbar() {
       const sections = [
         "about",
         "skills",
-        "tools",
         "projects",
         "experience",
         "certifications",

@@ -1,11 +1,24 @@
 import React from "react";
 import SectionHeader from "./SectionHeader";
 
-const skillCards = [
+type Status = "Practised" | "Learning" | "Used at work" | "Planned";
+
+const statusDot: Record<Status, string> = {
+  Practised: "bg-[var(--color-brand)]",
+  Learning: "bg-[var(--color-warn)]",
+  "Used at work": "bg-[var(--color-ok)]",
+  Planned: "bg-[var(--color-fg-muted)]",
+};
+
+const legend: Status[] = ["Practised", "Learning", "Used at work", "Planned"];
+
+const p = (name: string, status: Status = "Practised") => ({ name, status });
+
+const groups: { title: string; items: { name: string; status: Status }[] }[] = [
   {
-    icon: "database",
     title: "Databases and SQL",
     items: [
+      "SQL",
       "PostgreSQL",
       "Joins",
       "Subqueries",
@@ -16,93 +29,94 @@ const skillCards = [
       "Normalization",
       "Backup and restore",
       "Access control",
+    ].map((n) => p(n)),
+  },
+  {
+    title: "Database tools",
+    items: [
+      p("Supabase"),
+      p("pgAdmin"),
+      p("psql"),
+      p("pg_dump"),
+      p("pg_stat_statements"),
+      p("Oracle-based core banking", "Used at work"),
     ],
   },
   {
-    icon: "code",
     title: "Programming and data",
-    items: ["Python", "pandas", "ETL fundamentals", "Git and GitHub"],
+    items: [
+      p("Python"),
+      p("pandas"),
+      p("ETL fundamentals"),
+      p("Git and GitHub"),
+      p("ETL pipelines", "Learning"),
+      p("Data warehouse", "Planned"),
+      p("Data lake", "Planned"),
+    ],
   },
   {
-    icon: "web",
     title: "Web development",
-    items: ["HTML", "CSS", "JavaScript", "Bootstrap", "Tailwind CSS"],
+    items: ["HTML", "CSS", "JavaScript", "Bootstrap", "Tailwind CSS", "Next.js and TypeScript"].map(
+      (n) => p(n)
+    ),
   },
   {
-    icon: "terminal",
     title: "Systems and tools",
     items: [
-      "Linux (Ubuntu, WSL2)",
-      "SSH",
-      "cron",
-      "systemctl",
-      "journalctl",
-      "VS Code",
-      "Vercel",
-      "Supabase",
-      "Excel",
+      p("Linux (Ubuntu, WSL2)"),
+      p("SSH"),
+      p("cron"),
+      p("systemctl"),
+      p("journalctl"),
+      p("VS Code"),
+      p("Vercel"),
+      p("Excel", "Used at work"),
+      p("Docker", "Learning"),
+      p("Bash scripting", "Learning"),
     ],
   },
-];
-
-const learning = [
-  "ETL pipelines in Python",
-  "Data warehouse and data lake concepts",
-  "Docker basics",
-  "Bash scripting",
 ];
 
 export default function Skills() {
   return (
     <section className="px-gutter max-w-container-max mx-auto py-section-gap" id="skills">
       <SectionHeader
-        eyebrow="Technical skills"
-        title="What I bring to a team"
-        description="Hands-on SQL, Python, and web skills, with a careful, verify-first approach to working with data."
+        title="Skills and tools"
+        description="Each item shows how I have used it, so you can see what is practised and what is still ahead."
+        className="mb-6"
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-        {skillCards.map((card) => (
-          <div key={card.title} className="card-interactive p-6">
-            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-[var(--color-stroke-subtle)]">
-              <span className="w-9 h-9 rounded-md bg-[var(--color-brand-subtle)] flex items-center justify-center">
-                <span className="material-symbols-outlined text-[var(--color-brand)] text-xl">
-                  {card.icon}
-                </span>
-              </span>
-              <h3 className="text-base font-semibold text-[var(--color-fg-primary)]">
-                {card.title}
-              </h3>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {card.items.map((item) => (
-                <span key={item} className="badge">
-                  {item}
+      <div className="flex flex-wrap gap-x-5 gap-y-2 mb-5">
+        {legend.map((status) => (
+          <span
+            key={status}
+            className="font-mono-ui text-xs text-[var(--color-fg-muted)] inline-flex items-center gap-2"
+          >
+            <span className={`w-2 h-2 rounded-full ${statusDot[status]}`} />
+            {status}
+          </span>
+        ))}
+      </div>
+
+      <div className="card overflow-hidden">
+        {groups.map((group) => (
+          <div
+            key={group.title}
+            className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-3 md:gap-6 p-5 border-t first:border-t-0 border-[var(--color-stroke-subtle)]"
+          >
+            <h3 className="text-sm font-semibold text-[var(--color-fg-primary)] md:pt-0.5">
+              {group.title}
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              {group.items.map((item) => (
+                <span key={item.name} className="status-chip">
+                  <span className={`w-1.5 h-1.5 rounded-full ${statusDot[item.status]}`} />
+                  {item.name}
                 </span>
               ))}
             </div>
           </div>
         ))}
-      </div>
-
-      <div className="card border-dashed p-6 mt-6 flex flex-col md:flex-row md:items-center gap-4">
-        <div className="flex items-center gap-3">
-          <span className="w-9 h-9 rounded-md bg-[var(--color-brand-subtle)] flex items-center justify-center">
-            <span className="material-symbols-outlined text-[var(--color-brand)] text-xl">
-              school
-            </span>
-          </span>
-          <h3 className="text-base font-semibold text-[var(--color-fg-primary)]">
-            Currently learning
-          </h3>
-        </div>
-        <div className="flex flex-wrap gap-2 md:ml-4">
-          {learning.map((item) => (
-            <span key={item} className="badge badge-brand">
-              {item}
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   );

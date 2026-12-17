@@ -10,7 +10,7 @@
   --ink: #15181e;
   --muted: #5a606b;
   --rule: #dddad0;
-  --accent: #0b6b58;
+  --accent: #b8401f;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +20,7 @@
     --ink: #eceef1;
     --muted: #9aa1ad;
     --rule: #262b33;
-    --accent: #4fc3a5;
+    --accent: #f08a5d;
   }
 }
 

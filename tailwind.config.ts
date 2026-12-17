@@ -1,26 +1,23 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        secondary: "var(--color-fg-muted)",
-      },
-      spacing: {
-        gutter: "24px",
-        "container-max": "1120px",
-        "section-gap": "56px",
+        paper: "var(--paper)",
+        raised: "var(--raised)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        rule: "var(--rule)",
+        accent: "var(--accent)",
       },
       fontFamily: {
-        "body-md": ["var(--font-sans)", "system-ui", "sans-serif"],
-        "code-md": ["var(--font-mono)", "ui-monospace", "monospace"],
-        "metric-lg": ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
+      maxWidth: { page: "960px" },
     },
   },
   plugins: [],

@@ -1,50 +1,49 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Serif, IBM_Plex_Mono } from "next/font/google";
+import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
+import { site } from "@/lib/content";
 import "./globals.css";
 
-const sans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-sans",
-  display: "swap",
-});
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-const serif = IBM_Plex_Serif({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const description =
+  "Final-year Computer Science student in Cape Coast, Ghana, seeking data engineering and software roles. SQL, PostgreSQL, Python and ETL.";
 
 export const metadata: Metadata = {
-  title: "Dan Nyarkoh Andoh | Aspiring Data Engineer",
-  description:
-    "Computer Science student in Cape Coast, Ghana, seeking data engineering and software development roles. SQL, PostgreSQL, Python, and ETL.",
+  title: { default: `${site.name} | ${site.role}`, template: `%s | ${site.name}` },
+  description,
+  openGraph: {
+    title: `${site.name} | ${site.role}`,
+    description,
+    type: "website",
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  email: `mailto:${site.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Cape Coast", addressCountry: "GH" },
+  sameAs: [site.github, site.linkedin],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-paper"
+        >
+          Skip to content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-      </head>
-      <body
-        className={`${sans.variable} ${serif.variable} ${mono.variable} font-body-md overflow-x-hidden custom-scrollbar antialiased`}
-      >
         {children}
       </body>
     </html>

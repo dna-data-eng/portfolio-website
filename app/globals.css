@@ -2,314 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
-/* White canvas, Egyptian blue brand, navy ink */
+/* Warm paper, near-black ink, one accent. Dark mode follows the system. */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
+  --paper: #f6f5f1;
+  --raised: #ffffff;
+  --ink: #15181e;
+  --muted: #5a606b;
+  --rule: #dddad0;
+  --accent: #0b6b58;
+}
 
-  --color-canvas: #ffffff;
-  --color-canvas-subtle: #f4f6fb;
-  --color-surface: #ffffff;
-  --color-surface-hover: #f2f5fc;
-  --color-surface-elevated: #ffffff;
-
-  --color-fg-primary: #0b1533;
-  --color-fg-secondary: #3a4562;
-  --color-fg-muted: #5f6b85;
-
-  --color-brand: #1034a6;
-  --color-brand-hover: #0c2a87;
-  --color-brand-pressed: #091f66;
-  --color-brand-subtle: rgba(16, 52, 166, 0.07);
-  --color-brand-on: #ffffff;
-  --color-brand-border: rgba(16, 52, 166, 0.3);
-
-  --color-ok: #15803d;
-  --color-err: #b42318;
-  --color-warn: #a15c07;
-
-  --color-stroke-subtle: #e6eaf3;
-  --color-stroke-default: #d8deec;
-  --color-stroke-strong: #bcc5dc;
-
-  --color-nav: rgba(255, 255, 255, 0.92);
-
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --ease-standard: cubic-bezier(0.33, 0, 0.67, 1);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1216;
+    --raised: #161a20;
+    --ink: #eceef1;
+    --muted: #9aa1ad;
+    --rule: #262b33;
+    --accent: #4fc3a5;
+  }
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    background-color: var(--color-canvas);
-    color: var(--color-fg-secondary);
-    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-    line-height: 1.65;
-    min-height: 100dvh;
-    -webkit-font-smoothing: antialiased;
+    @apply bg-paper font-sans text-ink antialiased;
+    line-height: 1.7;
   }
-
   h1,
-  h2 {
-    color: var(--color-fg-primary);
-    font-family: var(--font-serif), Georgia, serif;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  h2,
+  h3 {
+    @apply font-serif tracking-tight;
   }
-
-  h3,
-  h4 {
-    color: var(--color-fg-primary);
-    font-family: var(--font-sans), system-ui, sans-serif;
-    font-weight: 600;
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
   }
-
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
   section[id] {
     scroll-margin-top: 72px;
   }
-
-  p {
-    line-height: 1.65;
-  }
-
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible,
-  textarea:focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 2px;
-  }
-}
-
-/* The hero sizes to its content instead of filling the screen */
-#hero {
-  min-height: 0;
 }
 
 @layer components {
-  .section-title {
-    @apply text-2xl md:text-3xl font-semibold mb-2;
-    color: var(--color-fg-primary);
-    font-family: var(--font-serif), Georgia, serif;
+  .label {
+    @apply font-mono text-xs uppercase tracking-widest text-muted;
   }
-
-  .section-desc {
-    @apply text-base max-w-2xl;
-    color: var(--color-fg-muted);
+  .link {
+    @apply underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
   }
-
-  .card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-stroke-default);
-    border-radius: var(--radius-lg);
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md border border-rule bg-raised px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent;
   }
-
-  .card-interactive {
-    @apply card transition-colors duration-200;
-  }
-
-  .card-interactive:hover {
-    border-color: var(--color-brand-border);
-  }
-
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md transition-colors duration-200;
-    background: var(--color-brand);
-    color: var(--color-brand-on);
-  }
-
-  .btn-primary:hover {
-    background: var(--color-brand-hover);
-  }
-
-  .btn-primary:active {
-    background: var(--color-brand-pressed);
-  }
-
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-md transition-colors duration-200;
-    background: transparent;
-    color: var(--color-fg-primary);
-    border: 1px solid var(--color-stroke-strong);
-  }
-
-  .btn-secondary:hover {
-    background: var(--color-brand-subtle);
-    border-color: var(--color-brand);
-    color: var(--color-brand);
-  }
-
-  .btn-subtle {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-colors duration-200;
-    color: var(--color-fg-secondary);
-    background: var(--color-surface);
-    border: 1px solid var(--color-stroke-default);
-  }
-
-  .btn-subtle:hover {
-    background: var(--color-surface-hover);
-    color: var(--color-fg-primary);
-  }
-
-  .btn-subtle.is-active {
-    background: var(--color-brand);
-    border-color: var(--color-brand);
-    color: var(--color-brand-on);
-  }
-
-  .input-field {
-    @apply w-full px-4 py-3 text-sm rounded-md transition-colors duration-200;
-    background: var(--color-surface);
-    border: 1px solid var(--color-stroke-default);
-    color: var(--color-fg-primary);
-  }
-
-  .input-field::placeholder {
-    color: var(--color-fg-muted);
-  }
-
-  .input-field:hover {
-    border-color: var(--color-stroke-strong);
-  }
-
-  .input-field:focus {
-    outline: none;
-    border-color: var(--color-brand);
-    box-shadow: 0 0 0 1px var(--color-brand);
-  }
-
-  .badge {
-    @apply inline-flex items-center px-2 py-0.5 text-xs font-medium rounded;
-    font-family: var(--font-mono), ui-monospace, monospace;
-    background: var(--color-surface-hover);
-    color: var(--color-fg-secondary);
-    border: 1px solid var(--color-stroke-subtle);
-  }
-
-  .badge-brand {
-    background: var(--color-brand-subtle);
-    color: var(--color-brand);
-    border-color: var(--color-brand-border);
-  }
-
-  .nav-shell {
-    background: var(--color-nav);
-    backdrop-filter: blur(16px) saturate(1.2);
-    border-bottom: 1px solid var(--color-stroke-default);
-  }
-
-  .meta-pill {
-    @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full;
-    background: var(--color-surface);
-    border: 1px solid var(--color-stroke-default);
-    color: var(--color-fg-secondary);
-  }
-
-  .status-dot {
-    @apply w-2 h-2 rounded-full;
-    background: var(--color-brand);
-  }
-
-  .link-brand {
-    color: var(--color-brand);
-    text-decoration: none;
-  }
-
-  .link-brand:hover {
-    color: var(--color-brand-hover);
-    text-decoration: underline;
-  }
-}
-
-.material-symbols-outlined {
-  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
-}
-
-/* Flat background: the old gradient mesh is gone */
-.bg-mesh {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--color-canvas);
-}
-
-.font-mono-ui {
-  font-family: var(--font-mono), ui-monospace, monospace;
-}
-
-/* The terminal stays dark navy; it is the one high-contrast block on the page */
-.terminal {
-  --color-fg-primary: #e8edfb;
-  --color-fg-muted: #8c9ac4;
-  --color-brand: #8fb0ff;
-  --color-ok: #4ade80;
-  --color-err: #f87171;
-  background: #0b1535;
-  border: 1px solid #1d2b63;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.terminal-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-bottom: 1px solid #1d2b63;
-  background: #101c45;
-}
-
-.terminal-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
-  background: #34447f;
-}
-
-.log-line {
-  opacity: 0;
-  animation: log-in 400ms var(--ease-standard) forwards;
-}
-
-@keyframes log-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .btn-solid {
+    @apply btn border-accent bg-accent text-paper hover:text-paper hover:opacity-90;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .log-line {
-    animation: none;
-    opacity: 1;
+  html {
+    scroll-behavior: auto;
   }
-}
-
-.status-chip {
-  @apply inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium rounded;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  background: var(--color-surface);
-  border: 1px solid var(--color-stroke-default);
-  color: var(--color-fg-secondary);
-}
-
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: var(--color-canvas);
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--color-stroke-strong);
-  border-radius: 3px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: var(--color-brand);
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

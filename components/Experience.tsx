@@ -1,66 +1,38 @@
-import React from "react";
-import SectionHeader from "./SectionHeader";
-
-const experiences = [
-  {
-    role: "IT Intern",
-    company: "Agricultural Development Bank Ghana, Cape Coast",
-    period: "September 2025 (1 month)",
-    type: "Internship",
-    highlights: [
-      "Supported customers with account registration and loan applications, and looked up account details in the bank's Oracle-based core banking system.",
-      "Filtered, sorted, and checked customer records in Excel for errors.",
-    ],
-  },
-  {
-    role: "Large Format Printing Operator",
-    company: "Vision Publicity",
-    period: "April 2022 to Present",
-    type: "Vacation work",
-    highlights: [
-      "Operate large-format printers to produce banners and stickers for clients.",
-      "Worked at the shop from April 2022 until January 2024, and have returned during every university vacation since.",
-    ],
-  },
-];
+import Section from "./Section";
+import { experience, credentials } from "@/lib/content";
 
 export default function Experience() {
   return (
-    <section className="px-gutter max-w-container-max mx-auto py-section-gap" id="experience">
-      <SectionHeader
-        eyebrow="Experience"
-        title="Where I have worked"
-        description="Work experience in banking and print production, with a focus on accuracy and reliability."
-      />
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        {experiences.map((job) => (
-          <article key={`${job.company}-${job.role}`} className="card-interactive p-6 flex flex-col">
-            <div className="flex flex-col gap-3 mb-5">
-              <div>
-                <h3 className="text-base font-semibold text-[var(--color-fg-primary)]">
-                  {job.role}
-                </h3>
-                <p className="text-sm text-[var(--color-brand)] mt-0.5">{job.company}</p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="badge badge-brand">{job.type}</span>
-                <span className="font-mono-ui text-xs text-[var(--color-fg-muted)]">{job.period}</span>
-              </div>
+    <Section id="experience" label="Experience">
+      <ol className="space-y-10">
+        {experience.map((job) => (
+          <li key={job.role} className="grid gap-1 sm:grid-cols-[120px_1fr] sm:gap-6">
+            <p className="font-mono text-xs text-muted sm:pt-1.5">{job.period}</p>
+            <div>
+              <h3 className="text-xl font-semibold">{job.role}</h3>
+              <p className="text-accent">{job.org}</p>
+              <p className="mt-2 max-w-prose text-muted">{job.note}</p>
             </div>
-            <ul className="space-y-2">
-              {job.highlights.map((item) => (
-                <li
-                  key={item}
-                  className="text-sm text-[var(--color-fg-secondary)] leading-relaxed pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[var(--color-brand)]"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </article>
+          </li>
         ))}
-      </div>
-    </section>
+      </ol>
+
+      <h3 className="label mt-14 font-normal">Credentials</h3>
+      <ul className="mt-4 divide-y divide-rule border-y border-rule">
+        {credentials.map((c) => (
+          <li key={c.title}>
+            <a
+              className="flex items-center justify-between py-3 transition-colors hover:text-accent"
+              href={c.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{c.title}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

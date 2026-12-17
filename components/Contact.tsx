@@ -5,19 +5,16 @@ import SectionHeader from "./SectionHeader";
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [draftOpened, setDraftOpened] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     const { name, email, message } = formData;
-    const subject = encodeURIComponent(`Portfolio message from ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`
-    );
+    const subject = encodeURIComponent(`Portfolio message from ${name.trim()}`);
+    const body = encodeURIComponent(`Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`);
+
     window.location.href = `mailto:ynyarkoh1@gmail.com?subject=${subject}&body=${body}`;
-    setFormData({ name: "", email: "", message: "" });
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    setDraftOpened(true);
   };
 
   const infoItems = [
@@ -38,22 +35,12 @@ export default function Contact() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="space-y-6">
           <div className="card p-6">
-            <h3 className="text-lg font-semibold text-[var(--color-fg-primary)] mb-5">
-              Get in touch
-            </h3>
+            <h3 className="text-lg font-semibold text-[var(--color-fg-primary)] mb-5">Get in touch</h3>
             <dl className="space-y-4">
               {infoItems.map((item) => (
                 <div key={item.label}>
-                  <dt className="text-xs font-medium text-[var(--color-fg-muted)] mb-1">
-                    {item.label}
-                  </dt>
-                  <dd
-                    className={`text-sm ${
-                      item.highlight
-                        ? "text-[var(--color-brand)] font-medium"
-                        : "text-[var(--color-fg-secondary)]"
-                    }`}
-                  >
+                  <dt className="text-xs font-medium text-[var(--color-fg-muted)] mb-1">{item.label}</dt>
+                  <dd className={`text-sm ${item.highlight ? "text-[var(--color-brand)] font-medium" : "text-[var(--color-fg-secondary)]"}`}>
                     {item.value}
                   </dd>
                 </div>
@@ -62,22 +49,12 @@ export default function Contact() {
           </div>
 
           <div className="flex gap-3">
-            <a
-              href="https://github.com/dna-data-eng"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary flex-1"
-            >
-              <span className="material-symbols-outlined text-base">code</span>
+            <a href="https://github.com/dna-data-eng" target="_blank" rel="noopener noreferrer" className="btn-secondary flex-1">
+              <span className="material-symbols-outlined text-base" aria-hidden="true">code</span>
               GitHub
             </a>
-            <a
-              href="https://www.linkedin.com/in/dan-nyarkoh-andoh"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary flex-1"
-            >
-              <span className="material-symbols-outlined text-base">person</span>
+            <a href="https://www.linkedin.com/in/dan-nyarkoh-andoh" target="_blank" rel="noopener noreferrer" className="btn-secondary flex-1">
+              <span className="material-symbols-outlined text-base" aria-hidden="true">person</span>
               LinkedIn
             </a>
           </div>
@@ -85,56 +62,27 @@ export default function Contact() {
 
         <form onSubmit={handleSubmit} className="card p-6 space-y-5">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-[var(--color-fg-primary)] mb-2">
-              Your name
-            </label>
-            <input
-              id="name"
-              type="text"
-              required
-              autoComplete="name"
-              placeholder="Jane Smith"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="input-field"
-            />
+            <label htmlFor="contact-name" className="block text-sm font-medium text-[var(--color-fg-primary)] mb-2">Your name</label>
+            <input id="contact-name" name="name" type="text" required maxLength={100} autoComplete="name" placeholder="Jane Smith"
+              value={formData.name} onChange={(event) => setFormData({ ...formData, name: event.target.value })} className="input-field" />
           </div>
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-[var(--color-fg-primary)] mb-2">
-              Email address
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="you@company.com"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="input-field"
-            />
+            <label htmlFor="contact-email" className="block text-sm font-medium text-[var(--color-fg-primary)] mb-2">Email address</label>
+            <input id="contact-email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@company.com"
+              value={formData.email} onChange={(event) => setFormData({ ...formData, email: event.target.value })} className="input-field" />
           </div>
           <div>
-            <label htmlFor="message" className="block text-sm font-medium text-[var(--color-fg-primary)] mb-2">
-              Message
-            </label>
-            <textarea
-              id="message"
-              required
-              rows={5}
-              placeholder="Tell me about the role or project you have in mind..."
-              value={formData.message}
-              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="input-field resize-none"
-            />
+            <label htmlFor="contact-message" className="block text-sm font-medium text-[var(--color-fg-primary)] mb-2">Message</label>
+            <textarea id="contact-message" name="message" required maxLength={5000} rows={5} placeholder="Tell me about the role or project you have in mind..."
+              value={formData.message} onChange={(event) => setFormData({ ...formData, message: event.target.value })} className="input-field resize-none" />
           </div>
           <button type="submit" className="btn-primary w-full">
-            Send message
-            <span className="material-symbols-outlined text-base">send</span>
+            Open email draft
+            <span className="material-symbols-outlined text-base" aria-hidden="true">send</span>
           </button>
-          {submitted && (
+          {draftOpened && (
             <p className="text-sm text-[var(--color-brand)] text-center" role="status">
-              Opening your email client. Thank you for reaching out.
+              Your email app should open with a draft. Review it and send it from your email app.
             </p>
           )}
         </form>

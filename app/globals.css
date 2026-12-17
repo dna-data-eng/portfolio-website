@@ -5,22 +5,22 @@
 /* Warm paper, near-black ink, one accent. Dark mode follows the system. */
 :root {
   color-scheme: light dark;
-  --paper: #f6f5f1;
+  --paper: #fbfbf9;
   --raised: #ffffff;
-  --ink: #15181e;
-  --muted: #5a606b;
-  --rule: #dddad0;
-  --accent: #b8401f;
+  --ink: #14181b;
+  --muted: #596059;
+  --rule: #dfe3dc;
+  --accent: #1d6b3c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0f1216;
-    --raised: #161a20;
-    --ink: #eceef1;
-    --muted: #9aa1ad;
-    --rule: #262b33;
-    --accent: #f08a5d;
+    --paper: #0e1311;
+    --raised: #151b18;
+    --ink: #ecefec;
+    --muted: #9ca59f;
+    --rule: #25302a;
+    --accent: #6fcf97;
   }
 }
 

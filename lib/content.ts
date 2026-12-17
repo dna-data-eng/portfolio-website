@@ -2,6 +2,7 @@
 
 export const site = {
   name: "Dan Nyarkoh Andoh",
+  url: "https://dannyarkohandoh.vercel.app",
   short: "Dan Andoh",
   role: "Aspiring Data Engineer",
   location: "Cape Coast, Ghana",
@@ -94,5 +95,5 @@ export const stack = [
 // An entry whose file is missing is skipped, so nothing breaks.
 export const portraits = [
   { src: "/profile.jpeg", alt: "Portrait of Dan Nyarkoh Andoh" },
-  { src: "/profile-2.jpeg", alt: "Dan Nyarkoh Andoh" },
+  { src: "/profile-2.jpg", alt: "Dan Nyarkoh Andoh" },
 ];

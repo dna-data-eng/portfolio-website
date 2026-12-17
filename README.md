@@ -4,6 +4,8 @@ Personal portfolio of a final-year Computer Science student at the University of
 
 Built with Next.js, TypeScript and Tailwind CSS.
 
+**Live site:** https://dannyarkohandoh.vercel.app
+
 ## What is on the site
 
 - **Selected work:** an ETL pipeline for stock price data (in progress) and a PostgreSQL administration lab (backup and restore, role-based access, query tuning).

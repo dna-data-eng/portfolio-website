@@ -9,15 +9,22 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 
 const description =
   "Final-year Computer Science student in Cape Coast, Ghana, seeking data engineering and software roles. SQL, PostgreSQL, Python and ETL.";
+const title = `${site.name} | ${site.role}`;
 
+// The share image comes from app/opengraph-image.png and app/twitter-image.png.
 export const metadata: Metadata = {
-  title: { default: `${site.name} | ${site.role}`, template: `%s | ${site.name}` },
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
   description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: `${site.name} | ${site.role}`,
+    title,
     description,
+    url: "/",
+    siteName: site.name,
     type: "website",
   },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 const personJsonLd = {
@@ -25,6 +32,7 @@ const personJsonLd = {
   "@type": "Person",
   name: site.name,
   jobTitle: site.role,
+  url: site.url,
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Cape Coast", addressCountry: "GH" },
   sameAs: [site.github, site.linkedin],

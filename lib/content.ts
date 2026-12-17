@@ -88,3 +88,11 @@ export const stack = [
   { label: "Also used", items: "Supabase, pgAdmin, SSH, cron, systemctl, Excel, an Oracle-based core banking system (internship)" },
   { label: "Learning", items: "ETL pipelines, Docker, Bash scripting" },
 ];
+
+// Photos shown in the About section. They rotate automatically.
+// To add one: copy the file into /public and add an entry here.
+// An entry whose file is missing is skipped, so nothing breaks.
+export const portraits = [
+  { src: "/profile.jpeg", alt: "Portrait of Dan Nyarkoh Andoh" },
+  { src: "/profile-2.jpeg", alt: "Dan Nyarkoh Andoh" },
+];

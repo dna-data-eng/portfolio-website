@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { site } from "@/lib/content";
 
 const links = [
@@ -27,9 +28,16 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper">
-      <nav aria-label="Main" className="mx-auto flex max-w-page items-center justify-between px-6 py-4">
-        <a href="#top" className="font-serif text-lg font-semibold">
-          {site.short}
+      <nav aria-label="Main" className="mx-auto flex max-w-page items-center justify-between px-6 py-3">
+        <a href="#top" aria-label={`${site.name}, back to top`} title={site.name} className="rounded-full">
+          <Image
+            src="/logo.jpg"
+            alt=""
+            width={40}
+            height={40}
+            priority
+            className="h-10 w-10 rounded-full border border-rule object-cover transition-colors hover:border-accent"
+          />
         </a>
         <ul className="flex gap-4 text-sm sm:gap-6">
           {links.map((l) => (

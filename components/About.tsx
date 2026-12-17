@@ -1,13 +1,13 @@
-import Image from "next/image";
 import Section from "./Section";
-import { stack } from "@/lib/content";
+import PortraitRotator from "./PortraitRotator";
+import { stack, portraits } from "@/lib/content";
 
 export default function About() {
   return (
     <Section id="about" label="About">
       <div className="grid gap-8 sm:grid-cols-[200px_1fr] sm:gap-10">
-        <div className="relative aspect-[4/5] w-full max-w-[200px] overflow-hidden rounded-md border border-rule">
-          <Image src="/profile.jpeg" alt="Portrait of Dan Nyarkoh Andoh" fill sizes="200px" className="object-cover" />
+        <div className="w-full max-w-[200px]">
+          <PortraitRotator portraits={portraits} />
         </div>
         <div className="max-w-prose space-y-4">
           <p>

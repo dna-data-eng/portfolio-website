@@ -25,8 +25,8 @@ const projectList: Project[] = [
     title: "Personal Portfolio Website",
     icon: "web",
     description:
-      "Designed and deployed this site, including an API route that logs weather data to Supabase, configured through Vercel environment variables.",
-    tags: ["Next.js", "TypeScript", "Supabase", "Vercel"],
+      "Designed and deployed this responsive portfolio to present my projects, technical skills, experience, and contact information.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     repoHref: "https://github.com/dna-data-eng/portfolio-website",
   },
 ];
